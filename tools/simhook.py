@@ -22,7 +22,8 @@ def exp(L):
             t = Image.new('1', (20, 22)); g = ImageDraw.Draw(t); g.fontmode = '1'; g.text((0, 0), c, font=subs.FONT, fill=1); q = t.load(); ink |= {(x + a, y + b) for a in range(20) for b in range(22) if q[a, b]}; x += subs.adv(l, i)
     o = {(x + a, y + b): 0x8000 for x, y in ink for a in (-1, 0, 1) for b in (-1, 0, 1)}; o.update({k: 0xFFFF for k in ink}); return o
 def screen(): return {(i // 2 % 512, i // 1024): v for i in range(0, 0x40000, 2) if (v := V[0x40000 + i] << 8 | V[0x40001 + i])}
-inf = 0x060FC000; bad = 0; mx = 0; vis = lambda: RG[0xF8:0xFA].hex()
+inf = 0x060FC000; bad = 0; mx = 0; vis = lambda: RG[0xF8:0xFA].hex() + ('' if (RG[0xEC:0xEE].hex(), RG[0x110:0x112].hex()) == (('0040', '0041') if RG[0xF8] == 7 else ('0042', '0043')) else ' 반투명 ' + RG[0xEC:0xEE].hex() + RG[0x110:0x112].hex())
+H[0xBF420:0xBF422] = b'\0\x42'; H[0xBF442:0xBF444] = b'\0\x43'; RG[0xEC:0xEE] = b'\0\x42'; RG[0x110:0x112] = b'\0\x43'      # 겹쳐 넘긴 뒤 상태
 def frame():
     global mx; r, n = sh2sim.run(M, ptr['vbl'], calls=calls); mx = max(mx, n); return n
 def opn(full):

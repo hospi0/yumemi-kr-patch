@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""RetroArch(Beetle Saturn) 상태 → work/mem/<이름>/ (2026-10-03, 대모험에서 가져옴 2026-11-22)
-  WorkRAML·WorkRAMH·VDP2_VRAM = swap16(빅엔디언) / VDP1_VRAM 도 swap16(유메미 명령 표로 검산) / CRAM 그대로 / VDP2_REGS u16 BE
+  WorkRAML·WorkRAMH·VDP2_VRAM = swap16(빅엔디언) / VDP1_VRAM 도 swap16(몽견관 명령 표로 검산) / CRAM 그대로 / VDP2_REGS u16 BE
   python tools/state.py <상태파일> <이름>
 """
 import os, struct, sys

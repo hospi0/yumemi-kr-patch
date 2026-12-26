@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import ndcv as nd
 MJ = 'C:/claude/utils/font/nanum-myeongjo/NanumMyeongjoExtraBold.ttf'; MJB = 'C:/claude/utils/font/nanum-myeongjo/NanumMyeongjoBold.ttf'
-TITLE, SUB = '진설 · 유메미 저택', '문 저편에 누군가가 · · ·'; S = 4
+TITLE, SUB = '진설 · 몽견관', '문 저편에 누군가가 · · ·'; S = 4
 def text(t, font, size, cx, cy, slant=.22, sx=1.0, bold=0, shape=(200, 320), gap=0, sp=1.0):
     "4배로 그린 기울임 글자(참·거짓). (cx, cy) = 가운데"
     f = ImageFont.truetype(font, size * S); w = int(sum(f.getlength(c) + gap * S for c in t)) + 80; h = size * S * 2; im = Image.new('L', (w, h)); d = ImageDraw.Draw(im); x = 40

@@ -37,10 +37,12 @@ class A(Asm):
 def helpers(a):
     "작은 함수들: hide(기본 화면 순위로), blank(NBG1 감춤), show(자막을 맨 위로), clrall(띠 전체 지움)"
     a.label('hide'); a.far(0x25F80000, 'r1'); a.defw('w1731', 0x1731); a.defw('w0706', 0x0706); a.defw('w0605', 0x0605); a.movw_pc('w1731', 'r0'); a.movw_pc('w0706', 'r2'); a.movw_pc('w0605', 'r3')
-    a.bra('regs'); a.nop()
-    a.label('blank'); a.far(0x25F80000, 'r1'); a.movw_pc('w1731', 'r0'); a.movw_pc('w0706', 'r2'); a.movi(5, 'r3'); a.bra('regs'); a.nop()   # NBG1 안 보이게(그리는 중·지우는 중)
-    a.label('show'); a.far(0x25F80000, 'r1'); a.defw('w1631', 0x1631); a.defw('w0705', 0x0705); a.movw_pc('w1631', 'r0'); a.movw_pc('w0605', 'r2'); a.movw_pc('w0705', 'r3')
-    a.label('regs'); a.defw('wE0', 0xE0); a.movw_pc('wE0', 'r7'); a.add('r7', 'r1'); a.movw_store('r0', 'r1'); a.addi(16, 'r1'); a.movw_store('r2', 'r1'); a.addi(8, 'r1'); a.rts(); a.movw_store('r3', 'r1')
+    a.bra('regs'); a.movi(-1, 'r5')
+    a.label('blank'); a.far(0x25F80000, 'r1'); a.movw_pc('w1731', 'r0'); a.movw_pc('w0706', 'r2'); a.movi(5, 'r3'); a.bra('regs'); a.movi(-1, 'r5')   # NBG1 안 보이게(그리는 중·지우는 중)
+    a.label('show'); a.far(0x25F80000, 'r1'); a.defw('w1631', 0x1631); a.defw('w0705', 0x0705); a.movw_pc('w1631', 'r0'); a.movw_pc('w0605', 'r2'); a.movw_pc('w0705', 'r3'); a.movi(-3, 'r5')
+    a.label('regs'); a.defw('wE0', 0xE0); a.movw_pc('wE0', 'r7'); a.add('r7', 'r1'); a.movw_store('r0', 'r1'); a.addi(16, 'r1'); a.movw_store('r2', 'r1'); a.addi(8, 'r1'); a.movw_store('r3', 'r1')
+    # 반투명(CCCTL)·색 더하기(CLOFEN): 게임이 정한 값(보관 자리) & r5. 자막이 보일 때만 NBG1 비트(2)를 끔 — 겹쳐 넘긴 뒤 NBG1 이 비율 31(투명)로 남아 자막이 안 보였음(12-26 A02_143)
+    a.far(0x060BF420, 'r6'); a.ldw('r6', 'r0'); a.andr('r5', 'r0'); a.addi(-12, 'r1'); a.movw_store('r0', 'r1'); a.addi(34, 'r6'); a.ldw('r6', 'r0'); a.andr('r5', 'r0'); a.addi(36, 'r1'); a.rts(); a.movw_store('r0', 'r1')
     a.label('clrall'); a.far(VRAM + TOP * LINE, 'r1'); a.movi(ROWS, 'r2')
     # clr: r1 = 첫 줄 주소, r2 = 줄 수. 320 화소를 0 으로
     a.label('clr'); a.movi(0, 'r0'); a.defw('w384', LINE)

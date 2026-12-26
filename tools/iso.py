@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""진설 유메미 야카타 (새턴 JP Rev A) 트랙 1(MODE1/2352) ISO9660 읽기 — python tools/iso.py list | extract (원본은 읽기만)"""
+"""진설 몽견관 (새턴 JP Rev A) 트랙 1(MODE1/2352) ISO9660 읽기 — python tools/iso.py list | extract (원본은 읽기만)"""
 import os, sys, struct
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = 'Shinsetsu Yumemi Yakata - Tobira no Oku ni Dareka ga... (Japan) (Rev A) (5M)'

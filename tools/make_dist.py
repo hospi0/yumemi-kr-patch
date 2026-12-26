@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-r"""진설 유메미 야카타 배포 묶음 — dist/Yumemi_KR_<VER>/ : 트랙 1 xdelta + xdelta.exe + readme.txt(CP949) + 한글패치_적용.bat(CP949)
+r"""진설 몽견관 배포 묶음 — dist/Yumemi_KR_<VER>/ : 트랙 1 xdelta + xdelta.exe + readme.txt(CP949) + 한글패치_적용.bat(CP949)
   검증: 원본 트랙 → xdelta 적용 → md5 = 빌드 결과(build/) md5.   python tools/make_dist.py [--readme]"""
 import hashlib, os, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); import iso
@@ -9,7 +9,7 @@ XDELTA = r'C:\claude\utils\xdelta.exe'
 ROMS = r'D:\hospi\My Documents\한글패치\SS\ss'
 OUT = os.path.join(ROOT, 'build', iso.N + ' (Track 1).bin')
 NAME = 'Yumemi_KR_' + VER
-TITLE = '진설 유메미 야카타 ~문 저편에 누군가가…~ (세가 새턴 일본판 Rev A) 한글 패치 ' + VER
+TITLE = '진설 몽견관 ~문 저편에 누군가가…~ (세가 새턴 일본판 Rev A) 한글 패치 ' + VER
 DISCS = [(1, 2, (1,))]
 
 
@@ -62,7 +62,6 @@ BODY = """
   - 자막은 음성을 듣고 옮긴 것입니다. 잘못 들은 곳이 있으면 알려 주세요.
   - 비명·웃음처럼 말이 아닌 소리에는 자막이 없습니다.
   - 엔딩 제작진 명단과 타로 카드의 영문은 원래 영문이라 그대로 두었습니다.
-  - 원제의 유메미 야카타는 게임 안에서 '유메미 저택' 으로 옮겼습니다.
 """
 
 BAT = r"""@echo off
